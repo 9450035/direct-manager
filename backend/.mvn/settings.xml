@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Loaded as GLOBAL settings by .mvn/maven.config, so ~/.m2/settings.xml still applies on top of it.
+     It replaces Maven's default global settings, whose mirror blocks plain-HTTP repositories such as the Nexus below. -->
+<settings>
+  <servers>
+    <server>
+      <id>pms-workspace</id>
+      <username>${env.NEXUS_USER}</username>
+      <password>${env.NEXUS_PASSWORD}</password>
+    </server>
+  </servers>
+</settings>

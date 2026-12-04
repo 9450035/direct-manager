@@ -1,0 +1,30 @@
+{
+  "name": "direct-manager-frontend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build && pms-workspace-check .. --pom ../backend/pom.xml --java ../backend/src/main/java --frontend ."
+  },
+  "dependencies": {
+    "@apta/pms-ui-auth": "4.2.0",
+    "@apta/pms-ui-core": "4.2.0",
+    "@apta/pms-ui-direct": "4.2.0",
+    "@apta/pms-ui-host": "4.2.0",
+    "@apta/pms-ui-settings": "4.2.0",
+    "axios": "^1.20.0",
+    "lucide-react": "^1.48.0",
+    "react": "^19.2.8",
+    "react-date-object": "^2.1.9",
+    "react-dom": "^19.2.8",
+    "react-multi-date-picker": "^4.5.2"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "typescript": "~6.0.2",
+    "vite": "^8.3.0"
+  }
+}

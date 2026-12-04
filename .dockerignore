@@ -1,0 +1,11 @@
+# Context of the frontend image (the backend image uses backend/ and its own .dockerignore)
+**/node_modules
+**/dist
+**/.vite
+backend/target
+data
+.git
+.idea
+.env
+deploy
+*.log

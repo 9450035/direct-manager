@@ -1,0 +1,10 @@
+node_modules
+dist
+target
+data
+.idea
+*.iml
+*.log
+.env
+deploy/direct-manager/.env
+deploy/direct-manager/keys
