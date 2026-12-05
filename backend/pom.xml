@@ -17,7 +17,7 @@
     <properties>
         <java.version>25</java.version>
         <!-- One version for every workspace module; keep the @apta/pms-ui-* packages in frontend/ on the same one. -->
-        <pms-workspace.version>4.2.0</pms-workspace.version>
+        <pms-workspace.version>4.2.1</pms-workspace.version>
     </properties>
 
     <repositories>
