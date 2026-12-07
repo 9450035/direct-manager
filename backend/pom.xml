@@ -10,7 +10,7 @@
     </parent>
     <groupId>com.apta</groupId>
     <artifactId>direct-manager</artifactId>
-    <version>0.2.0</version>
+    <version>0.3.0</version>
     <name>direct-manager</name>
     <description>Host application for the PMS workspace modules (direct manage, auth, settings)</description>
 
