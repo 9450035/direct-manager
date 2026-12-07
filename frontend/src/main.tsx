@@ -5,6 +5,7 @@ import '@apta/pms-ui-core/styles.css';
 import '@apta/pms-ui-auth/styles.css';
 import '@apta/pms-ui-direct/styles.css';
 import '@apta/pms-ui-settings/styles.css';
+import './theme.css';
 import { authKit } from './api';
 import { App } from './App';
 

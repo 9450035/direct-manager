@@ -27,6 +27,7 @@ class AdminBootstrap implements ApplicationRunner {
 
     @Override
     public void run(ApplicationArguments args) {
+        seedMenus();
         Integer users = jdbc.queryForObject("select count(*) from com_users", Integer.class);
         if (users != null && users > 0) {
             return;
@@ -38,5 +39,30 @@ class AdminBootstrap implements ApplicationRunner {
                     user_post_line)
                 values ('مدیر', 'سامانه', true, ?, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
                 """, username);
+    }
+
+    /**
+     * The sidebar's modules and menus on an empty database, with hospital's ids and keys (onActionForm), so grants
+     * copied from hospital keep pointing at the same menus. A database that has menus is left alone.
+     */
+    private void seedMenus() {
+        Integer menus = jdbc.queryForObject("select count(*) from com_menus", Integer.class);
+        if (menus != null && menus > 0) {
+            return;
+        }
+        // shortcut: raw inserts into the menus module's tables; switch to its service if the schema changes
+        jdbc.update("""
+                insert into com_modules (id, module_name_fa, module_name_en, is_active, icon)
+                values (8, 'تنظیمات', 'Settings', true, 'settings'), (9, 'مدیریت دایرکت', 'Direct Manage', true, 'direct')
+                """);
+        jdbc.update("""
+                insert into com_menus (id, module_id, name_fa, name_en, on_action_form) values
+                    (28, 8, 'ساختار سازمانی', 'Org charts', 'OrgCharts'),
+                    (29, 8, 'مدیریت کارکنان', 'Employees', 'Employees'),
+                    (30, 9, 'صندوق پیام', 'Direct Inbox', 'DirectInbox'),
+                    (31, 9, 'حساب‌ها و قوانین', 'Accounts & Rules', 'DirectAccounts'),
+                    (32, 9, 'آمار', 'Statistics', 'DirectStats'),
+                    (33, 9, 'انتشار', 'Publish', 'DirectPublish')
+                """);
     }
 }
