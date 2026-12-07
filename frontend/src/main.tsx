@@ -8,6 +8,9 @@ import '@apta/pms-ui-settings/styles.css';
 import './theme.css';
 import { authKit } from './api';
 import { App } from './App';
+import { installOrgChartTouchPan } from './touchPan';
+
+installOrgChartTouchPan();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

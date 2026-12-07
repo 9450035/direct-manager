@@ -1,12 +1,23 @@
 import type { ReactNode } from 'react';
 import { BarChart3, Inbox, Network, Send, SlidersHorizontal, Users, type LucideIcon } from 'lucide-react';
-import { createMenuClient } from '@apta/pms-ui-menus';
+import { createMenuClient, type ComModule } from '@apta/pms-ui-menus';
 import { DirectModuleContainer } from '@apta/pms-ui-direct';
 import { ComOrgChartModule, ComUsersModule } from '@apta/pms-ui-settings';
 import { api } from './api';
 
 /** The menus module's endpoints (`/api/v1/modules`, `/api/v1/com-system-roles`). */
 export const menuClient = createMenuClient({ http: api });
+
+/** Display order by `moduleNameEn`: Direct first, so the app opens on the inbox. Other modules follow in id order. */
+const MODULE_ORDER = ['Direct Manage', 'Settings'];
+const rank = (m: ComModule) => {
+  const i = MODULE_ORDER.indexOf(m.moduleNameEn);
+  return i < 0 ? MODULE_ORDER.length : i;
+};
+
+/** Active modules in display order (a new array). */
+export const sortModules = (modules: ComModule[]) =>
+  modules.filter((m) => m.isActive !== false).sort((a, b) => rank(a) - rank(b) || a.id - b.id);
 
 /** Fired after a user's grants change, so the sidebar reloads (the access dialog lives in the settings screens). */
 export const MENUS_CHANGED = 'dm:menus-changed';

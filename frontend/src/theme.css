@@ -104,10 +104,43 @@ textarea {
   gap: 2px;
 }
 
-.dm-group-label {
-  font-size: 12px;
+.dm-group + .dm-group {
+  margin-top: 6px;
+}
+
+.dm-group-toggle {
+  width: 100%;
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-align: start;
+  cursor: pointer;
+}
+.dm-group-toggle svg {
   color: #94a3b8;
-  padding: 14px 12px 6px;
+  transition: transform 0.15s ease;
+}
+.dm-group-toggle:focus-visible {
+  outline: 2px solid var(--dm-teal);
+  outline-offset: 2px;
+}
+
+.dm-group-menus {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.dm-group-menus[hidden] {
+  display: none;
 }
 
 .dm-item {
@@ -129,8 +162,25 @@ textarea {
   color: #94a3b8;
   flex: none;
 }
-.dm-item:hover {
-  background: #f4f6fa;
+/* hover only on real pointers: on touch screens it sticks after a tap */
+@media (hover: hover) {
+  .dm-item:hover,
+  .dm-group-toggle:hover {
+    background: #f4f6fa;
+  }
+  .dm-logout:hover {
+    background: #fef2f2;
+  }
+  .dm-icon-btn:hover {
+    background: #f1f5f9;
+    color: #334155;
+  }
+  .dm-chip:hover {
+    background: #f8fafc;
+  }
+  .direct-conversation:hover {
+    background: #f8fafc;
+  }
 }
 .dm-item[aria-current='page'] {
   background: var(--dm-teal-soft);
@@ -198,9 +248,6 @@ textarea {
   font-size: 13px;
   cursor: pointer;
 }
-.dm-logout:hover {
-  background: #fef2f2;
-}
 
 .dm-main {
   flex: 1;
@@ -232,20 +279,109 @@ textarea {
   border-radius: 16px;
 }
 
+/* phone only: top bar, drawer and its backdrop */
+.dm-topbar,
+.dm-backdrop,
+.dm-brand .dm-drawer-close {
+  display: none;
+}
+
 @media (max-width: 767px) {
   .dm-app {
     flex-direction: column;
   }
-  .dm-sidebar {
-    position: static;
-    height: auto;
-    width: auto;
-    border-inline-end: none;
+
+  .dm-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 56px;
+    padding: 0 8px 0 12px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--dm-line);
   }
-  .dm-main {
-    padding: 16px 12px 24px;
+  .dm-topbar .dm-icon-btn {
+    min-width: 44px;
+    min-height: 44px;
+    color: #334155;
   }
+  .dm-topbar-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 16px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dm-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: rgba(15, 23, 42, 0.4);
+  }
+
+  /* off-canvas drawer on the right (RTL start) */
+  .dm-sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    inset-inline-start: 0;
+    z-index: 60;
+    width: min(84vw, 300px);
+    height: 100dvh;
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.2s ease, visibility 0.2s;
+    box-shadow: -12px 0 40px rgba(15, 23, 42, 0.12);
+  }
+  .dm-sidebar-open {
+    transform: none;
+    visibility: visible;
+    /* visible at once, so focus can move into it; closing still waits for the slide */
+    transition: transform 0.2s ease, visibility 0s;
+  }
+  .dm-brand .dm-drawer-close {
+    display: inline-flex;
+    margin-inline-start: auto;
+  }
+
+  .dm-item,
+  .dm-group-toggle {
+    min-height: 44px;
+  }
+
+  /* org chart tree: dragged with one finger (touchPan.ts); shorter, so the page still scrolls around it */
+  .org-canvas-viewport {
+    height: 60dvh !important;
+    min-height: 320px;
+    touch-action: pinch-zoom;
+  }
+
+  .dm-main {
+    padding: 12px 12px 24px;
+  }
+  .dm-header {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dm-sidebar,
+  .dm-group-toggle svg,
+  .dm-access-module-toggle svg {
+    transition: none;
+  }
+}
+
+.dm-no-scroll {
+  overflow: hidden;
 }
 
 /* ---- Login ---------------------------------------------------------------------------------------------------- */
@@ -314,8 +450,11 @@ textarea {
   line-height: 1.2;
 }
 
-.direct-conversation:hover {
-  background: #f8fafc;
+/* the package's own hover sticks after a tap on touch screens */
+@media (hover: none) {
+  .direct-conversation:not(.active):hover {
+    background: transparent;
+  }
 }
 .direct-conversation.active,
 .direct-row-selected td {
@@ -331,6 +470,31 @@ textarea {
 }
 .direct-bubble-sender {
   color: var(--dm-teal-dark);
+}
+
+/* Org chart toolbar: the package wraps it only below a 900px window, but beside the sidebar the content is narrower */
+.org-chart-controls-bar,
+.org-controls-left {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/*
+ * The settings and Direct screens also set the old blue (#0b64f4) inline. Retint it to teal; the leading "; " keeps the
+ * text-color selector off background-color.
+ */
+.pms-module [style*='background-color: rgb(11, 100, 244)'],
+.pms-module [style*='background: rgb(11, 100, 244)'] {
+  background-color: var(--dm-teal) !important;
+  box-shadow: 0 4px 12px rgba(20, 184, 166, 0.25) !important;
+}
+.pms-module [style^='color: rgb(11, 100, 244)'],
+.pms-module [style*='; color: rgb(11, 100, 244)'] {
+  color: var(--dm-teal-dark) !important;
+}
+.pms-module [style*='border-color: rgb(11, 100, 244)'],
+.pms-module [style*='solid rgb(11, 100, 244)'] {
+  border-color: var(--dm-teal) !important;
 }
 
 /* ---- User access dialog --------------------------------------------------------------------------------------- */
@@ -431,10 +595,6 @@ textarea {
   color: #94a3b8;
   cursor: pointer;
 }
-.dm-icon-btn:hover {
-  background: #f1f5f9;
-  color: #334155;
-}
 .dm-icon-btn.dm-accent {
   color: var(--dm-teal);
 }
@@ -482,9 +642,6 @@ textarea {
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-}
-.dm-chip:hover {
-  background: #f8fafc;
 }
 .dm-chip-danger {
   color: #dc2626;
@@ -617,4 +774,35 @@ textarea {
 }
 .dm-segment .dm-segment-off {
   color: #cbd5e1;
+}
+
+/* phone: the access dialog as a bottom sheet (after its base rules, so these win) */
+@media (max-width: 767px) {
+  .dm-dialog-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .dm-dialog {
+    max-width: none;
+    max-height: 92dvh;
+    border-radius: 20px 20px 0 0;
+  }
+  .dm-dialog-head,
+  .dm-dialog-foot,
+  .dm-dialog-body {
+    padding-inline: 14px;
+  }
+  .dm-dialog-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .dm-access-menu {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .dm-segment button {
+    flex: 1;
+    min-height: 40px;
+  }
 }

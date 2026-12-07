@@ -4,7 +4,7 @@ import { ResetPasswordPanel, useAuth } from '@apta/pms-ui-auth';
 import { parseApiError } from '@apta/pms-ui-core';
 import { flattenMenus, type ComMenu, type ComModule, type ComUsersMenuViewModel } from '@apta/pms-ui-menus';
 import type { SettingsUserAccessDialog } from '@apta/pms-ui-settings';
-import { MENUS_CHANGED, menuClient } from './menus';
+import { MENUS_CHANGED, menuClient, sortModules } from './menus';
 
 /** Access levels of a menu grant (`com_users_menu.access_level`). */
 const LEVELS = [
@@ -86,7 +86,7 @@ export const UserAccessDialog: SettingsUserAccessDialog = ({ isOpen, user, onClo
     Promise.all([menuClient.getAllModules(), menuClient.getUserMenuGrants(openedFor)]).then(
       ([all, grants]) => {
         if (!live) return;
-        setModules(all.filter((m) => m.isActive !== false));
+        setModules(sortModules(all));
         setSaved(toGrants(grants));
       },
       () => live && setLoadError(true),
