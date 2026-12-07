@@ -58,6 +58,11 @@
             <groupId>org.strategy.workspace</groupId>
             <artifactId>pms-workspace-host-defaults</artifactId>
         </dependency>
+        <!-- Per-user menu grants (com_users_menu): without it host-defaults lets only admins into Direct. -->
+        <dependency>
+            <groupId>org.strategy.workspace</groupId>
+            <artifactId>pms-workspace-menus</artifactId>
+        </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
